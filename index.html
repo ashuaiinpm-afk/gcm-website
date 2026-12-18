@@ -47,7 +47,7 @@ h2{font-size:32px;margin:36px 0 14px}.big{font-size:44px;color:#0b3b7a;font-weig
 document.getElementById('free-counseling').addEventListener('submit',async e=>{e.preventDefault();const m=document.getElementById('quickMsg');m.textContent='Registering your inquiry...';
 const v=id=>document.getElementById(id).value.trim();
 try{const r=await fetch('https://gcm-lead-form.pages.dev/api/lead',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:v('qName'),mobile:v('qMobile'),city:v('qCity'),state:v('qState'),status:v('qStatus'),educationYear:v('qYear'),age:v('qAge'),height:v('qHeight'),weight:v('qWeight'),program:v('qProgram'),source:'website',medium:'hero-form',campaign:'gcm_lead_machine',consent:document.getElementById('qConsent').checked})});
-const d=await r.json();m.textContent=d.ok?('Congratulations! Your inquiry is registered. Your Unique Registration Number is '+d.urn):(d.error||'Please check your details and try again.');}catch{m.textContent='Registration could not be completed. Please try again.'}});
+const d=await r.json();m.innerHTML=d.ok?('<strong>Congratulations!</strong><br><br>Your inquiry has been registered successfully. Your Unique Registration Number is <strong>'+d.urn+'</strong>. Please save this number for all future communication. A dedicated Mentor will connect with you within the next 24 working hours.<br><br><strong>Best Wishes - FLY HIGH,</strong><br>Global Career Mentor.'):(d.error||'Please check your details and try again.');}catch{m.textContent='Registration could not be completed. Please try again.'}});
 </script>
 <main>
 <section class="grid">
